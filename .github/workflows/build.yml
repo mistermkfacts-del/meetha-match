@@ -16,6 +16,7 @@ jobs:
       - run: |
           bash setup.sh
           echo 'allprojects { tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }' >> android/build.gradle.kts
+          echo 'android { buildTypes { getByName("release") { isMinifyEnabled = false; isShrinkResources = false } } }' >> android/app/build.gradle.kts
           flutter build apk --release
         working-directory: meetha_match
       - uses: actions/upload-artifact@v4
